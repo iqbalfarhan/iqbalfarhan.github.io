@@ -38,6 +38,30 @@ const projects: Project[] = [
 		thumbnail: '/projects/arunikasih-inv.png',
 		client: 'iqbal farhan syuhada',
 	},
+	{
+		title: 'SIAKAD PKBM Al-Madinah',
+		type: 'web',
+		slug: 'siakad-pkbm-al-madinah',
+		desctiption: [
+			'SIAKAD PKBM Al-Madinah adalah sistem informasi untuk mengelola data siswa, guru, dan kegiatan akademik di PKBM Al-Madinah',
+			'Aplikasi berbasis web ini digunakan oleh sekolah untuk mempermudah proses administrasi akademik',
+		],
+		link: '',
+		thumbnail: '/projects/siakad.png',
+		client: 'PKBM Al-Madinah',
+	},
+	{
+		title: 'Social Care Community',
+		type: 'web',
+		slug: 'social-care-community',
+		desctiption: [
+			'Official website social care community, sebuah komunitas sosial yang bergerak di bidang sosial dan kemanusiaan',
+			'Website ini berisi informasi tentang kegiatan sosial, artikel, dan donasi untuk kegiatan sosial',
+		],
+		link: 'https://socialcarecommunity.my.id',
+		thumbnail: '/projects/social-care.png',
+		client: 'Social Care Community',
+	},
 ];
 
 async function fetchProjects(): Promise<Project[]> {
