@@ -8,7 +8,7 @@ import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
 
 const useData = {
 	latest_update: () => {
-		return '6 Juni 2026';
+		return '25 November 2026';
 	},
 	socials: (): Social[] => {
 		return [
@@ -107,9 +107,11 @@ const useData = {
 	skills: (): Skill[] => {
 		return [
 			{ name: 'laravel', level: 'expert' },
+			{ name: 'SvelteKit', level: 'skillfull' },
 			{ name: 'react js', level: 'experienced' },
-			{ name: 'mysql', level: 'expert' },
-			{ name: 'react native', level: 'skillfull' },
+			// { name: 'mysql', level: 'expert' },
+			// { name: 'react native', level: 'skillfull' },
+			{ name: 'Flutter', level: 'skillfull' },
 			{ name: 'figma', level: 'experienced' },
 		];
 	},
