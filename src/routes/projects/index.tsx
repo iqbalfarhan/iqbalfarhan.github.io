@@ -79,7 +79,7 @@ const jenisProject: {
 
 function RouteComponent() {
 	const [type, setType] = useState<Project['type']>();
-	const [sort, setSort] = useState<'asc' | 'desc'>('asc');
+	const [sort, setSort] = useState<'asc' | 'desc'>('desc');
 
 	const { data, refetch, isLoading, isRefetching } = useProject.lists();
 
@@ -92,10 +92,13 @@ function RouteComponent() {
 			: [...data];
 
 		// 2. Baru di-sort hasilnya
-		return filtered.sort((a, b) => {
-			const comparison = a.title.localeCompare(b.title);
-			return sort === 'asc' ? comparison : -comparison;
-		});
+		// return filtered.sort((a, b) => {
+		// 	const comparison = a.title.localeCompare(b.title);
+		// 	return sort === 'asc' ? comparison : -comparison;
+		// });
+		return filtered.sort((a, b) =>
+			sort === 'asc' ? a.id - b.id : b.id - a.id,
+		);
 	}, [data, sort, type]); // Jangan lupa tambahin 'type' di dependency array
 
 	return (

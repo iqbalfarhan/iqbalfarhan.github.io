@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 
 const projects: Project[] = [
 	{
+		id: 1,
 		title: 'Website Profile AxiomDev',
 		type: 'web',
 		slug: 'website-profile-axiomdev',
@@ -15,6 +16,7 @@ const projects: Project[] = [
 		client: 'Axiomdev.id',
 	},
 	{
+		id: 2,
 		title: '.IQMN :: Iqbal Materi Ngajar',
 		type: 'web',
 		slug: 'iqmn-iqbal-materi-ngajar',
@@ -27,6 +29,7 @@ const projects: Project[] = [
 		client: 'iqbal farhan syuhada',
 	},
 	{
+		id: 3,
 		title: 'Arunikasih invitation',
 		type: 'web',
 		slug: 'arunikasih-online-wedding-invitation',
@@ -39,6 +42,7 @@ const projects: Project[] = [
 		client: 'iqbal farhan syuhada',
 	},
 	{
+		id: 4,
 		title: 'SIAKAD PKBM Al-Madinah',
 		type: 'web',
 		slug: 'siakad-pkbm-al-madinah',
@@ -51,6 +55,7 @@ const projects: Project[] = [
 		client: 'PKBM Al-Madinah',
 	},
 	{
+		id: 5,
 		title: 'Social Care Community',
 		type: 'web',
 		slug: 'social-care-community',
@@ -61,6 +66,33 @@ const projects: Project[] = [
 		link: 'https://socialcarecommunity.my.id',
 		thumbnail: '/projects/social-care.png',
 		client: 'Social Care Community',
+	},
+	{
+		id: 6,
+		title: 'Company Profile PT. KSB',
+		type: 'web',
+		slug: 'kalimantan-sinergi-bersama',
+		desctiption: [
+			'Website Company profile PT. Kalimantan sinergi bersama, sebuah perusahaan yang bergerak di bidang kontraktor',
+			'Website ini berisi informasi tentang profile, termasuk layanan, project yang dikerjakan, dan informasi kontak perusahaan',
+			'Website ini dibuat menggunakan CMS php Wordpress',
+		],
+		link: 'https://kalimantansinergibersama',
+		thumbnail: '/projects/ptksb.png',
+		client: 'PT. Kalimantan Sinergi Bersama',
+	},
+	{
+		id: 7,
+		title: 'Siakad YaaBunayya Balikpapan',
+		type: 'web',
+		slug: 'ppdb-yaabunayya-balikpapan',
+		desctiption: [
+			'Sistem informasi Akademik Berkembang SDIT Yaa-Bunayya Balikpapan. Saat ini memiliki fitur Web profile dan PPDB',
+			'Halaman Web Profile sekolah ini menampilkan profile sekolah, fasilitas, informasi yayasan dan informasi Penerimaan peserta didik baru (PPDB).',
+		],
+		link: 'https://yaabunayya-balikpapan.sch.id/',
+		thumbnail: '/projects/yaabunayya.png',
+		client: 'Yayasan Bina Ummat Cemerlang',
 	},
 ];
 
