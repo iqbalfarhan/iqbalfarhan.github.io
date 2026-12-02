@@ -2,6 +2,12 @@ import { Link } from '@tanstack/react-router';
 import { Download, MessageCircle } from 'lucide-react';
 import { Button, buttonVariants } from '../ui/button';
 import DotSeparator from '../ui/dot-separator';
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from '../ui/dropdown-menu';
 
 const HeroSection = () => {
 	return (
@@ -38,13 +44,32 @@ const HeroSection = () => {
 						<MessageCircle />
 						Kontak saya
 					</Link>
-					<a
-						href="/resume-iqbalfarhan-29012026.pdf"
-						className={buttonVariants({ size: 'lg' })}
-					>
-						<Download />
-						Download CV
-					</a>
+					<DropdownMenu>
+						<DropdownMenuTrigger asChild>
+							<Button size={'lg'}>
+								<Download />
+								Download CV
+							</Button>
+						</DropdownMenuTrigger>
+						<DropdownMenuContent align="start">
+							<DropdownMenuItem asChild>
+								<a
+									href="/en-resume-iqbalfarhan-03122026.pdf"
+									rel="noopener noreferrer"
+								>
+									🇺🇸 English version
+								</a>
+							</DropdownMenuItem>
+							<DropdownMenuItem asChild>
+								<a
+									href="/id-resume-iqbalfarhan-03122026.pdf"
+									rel="noopener noreferrer"
+								>
+									🇮🇩 Versi indonesia
+								</a>
+							</DropdownMenuItem>
+						</DropdownMenuContent>
+					</DropdownMenu>
 				</div>
 			</div>
 		</div>
