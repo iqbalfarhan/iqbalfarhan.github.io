@@ -1,3 +1,4 @@
+import useData from '@/hooks/use-data';
 import { Link } from '@tanstack/react-router';
 import { Download, MessageCircle } from 'lucide-react';
 import { Button, buttonVariants } from '../ui/button';
@@ -10,6 +11,7 @@ import {
 } from '../ui/dropdown-menu';
 
 const HeroSection = () => {
+	const summary = useData.resume();
 	return (
 		<div className="grid md:flex md:flex-row-reverse items-center gap-12 md:h-[70dvh]">
 			<div className="w-[30%] h-full flex flex-col items-center justify-center">
@@ -29,12 +31,7 @@ const HeroSection = () => {
 					))}
 				</div>
 				<h1 className="text-7xl font-black">Iqbal Farhan Syuhada</h1>
-				<p>
-					Halo, saya Iqbal Farhan. Dengan pengalaman lebih dari 11 tahun di
-					dunia teknologi, sata spesialis dalam membangun Web Ecosystem, Mobile
-					Apps (React Native), dan UI Design yang nggak cuma estetik, tapi juga
-					fungsional.
-				</p>
+				<p>{summary[0]}</p>
 				<DotSeparator />
 				<div className="grid md:flex flex-wrap gap-2">
 					<Link
@@ -45,11 +42,11 @@ const HeroSection = () => {
 						Kontak saya
 					</Link>
 					<DropdownMenu>
-						<DropdownMenuTrigger asChild>
-							<Button size={'lg'}>
-								<Download />
-								Download CV
-							</Button>
+						<DropdownMenuTrigger
+							className={buttonVariants({ variant: 'default', size: 'lg' })}
+						>
+							<Download />
+							Download CV
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="start">
 							<DropdownMenuItem asChild>

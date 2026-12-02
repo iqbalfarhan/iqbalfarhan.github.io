@@ -8,7 +8,13 @@ import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
 
 const useData = {
 	latest_update: () => {
-		return '25 November 2026';
+		return '03 Desember 2026';
+	},
+	resume: (): string[] => {
+		return [
+			'Web Developer (S.Kom) berbasis di Balikpapan dengan pengalaman 5+ tahun membangun aplikasi web dan bot Telegram. Menguasai Laravel, SvelteKit, dan Next.js dengan database SQL. Aktif mengerjakan produk sendiri (Arunikasih) dan mengajar pemrograman.',
+			'Ayo berkolaborasi untuk mengeksekusi ide anda menjadi produk digital yang mampu memberikan dampak nyata.',
+		];
 	},
 	socials: (): Social[] => {
 		return [

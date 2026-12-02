@@ -24,6 +24,8 @@ export const Route = createFileRoute('/kontak')({
 const data = useData.socials();
 
 function RouteComponent() {
+	const WHATSAPP_NUMBER = '628999779527';
+
 	const form = useForm({
 		defaultValues: {
 			name: '',
@@ -31,9 +33,22 @@ function RouteComponent() {
 			topic: '',
 		},
 		onSubmit: ({ value }) => {
+			const message = [
+				`Halo, nama saya ${value.name.trim()}.`,
+				value.email.trim() ? `Email: ${value.email.trim()}` : null,
+				``,
+				`Jadi gini. ${value.topic.trim()}.`,
+			]
+				.filter(Boolean)
+				.join('\n');
+
+			const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
 			toast(value.name, {
-				description: value.topic,
+				description: 'Membuka WhatsApp...',
 			});
+
+			window.open(waUrl, '_blank', 'noopener,noreferrer');
 		},
 	});
 
@@ -87,6 +102,7 @@ function RouteComponent() {
 											<Field>
 												<FieldLabel>Nama</FieldLabel>
 												<Input
+													autoComplete="name"
 													placeholder="Nama kamu"
 													value={field.state.value}
 													onChange={(e) => field.handleChange(e.target.value)}
@@ -106,6 +122,8 @@ function RouteComponent() {
 											<Field>
 												<FieldLabel>Email address</FieldLabel>
 												<Input
+													type="email"
+													autoComplete="email"
 													placeholder="username@domain.ext"
 													value={field.state.value}
 													onChange={(e) => field.handleChange(e.target.value)}
@@ -140,7 +158,7 @@ function RouteComponent() {
 						<CardFooter>
 							<Button type="submit" onClick={form.handleSubmit}>
 								<Check />
-								Kirim
+								Kirim WhatsApp
 							</Button>
 						</CardFooter>
 					</Card>
