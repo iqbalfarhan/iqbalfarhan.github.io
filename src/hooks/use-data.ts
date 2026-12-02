@@ -113,7 +113,7 @@ const useData = {
 	skills: (): Skill[] => {
 		return [
 			{ name: 'laravel', level: 'expert' },
-			{ name: 'SvelteKit', level: 'skillfull' },
+			{ name: 'SvelteKit', level: 'experienced' },
 			{ name: 'react js', level: 'experienced' },
 			// { name: 'mysql', level: 'expert' },
 			// { name: 'react native', level: 'skillfull' },

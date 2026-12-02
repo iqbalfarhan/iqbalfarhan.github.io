@@ -1,4 +1,11 @@
+export type SkillLevel =
+	| 'beginner'
+	| 'good'
+	| 'skillfull'
+	| 'experienced'
+	| 'expert';
+
 export type Skill = {
 	name: string;
-	level: 'beginner' | 'good' | 'skillfull' | 'expert' | 'experienced';
+	level: SkillLevel;
 };

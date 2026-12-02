@@ -8,24 +8,27 @@ type Props = {
 	className?: string;
 };
 
-export const indicator: Record<Skill['level'], number> = {
-	beginner: 1,
-	good: 2,
-	skillfull: 3,
-	experienced: 4,
-	expert: 5,
-};
+const levels: { key: Skill['level']; label: string; value: number }[] = [
+	{ key: 'beginner', label: 'Pemula', value: 1 },
+	{ key: 'good', label: 'Baik', value: 2 },
+	{ key: 'skillfull', label: 'Mahir', value: 3 },
+	{ key: 'experienced', label: 'Berpengalaman', value: 4 },
+	{ key: 'expert', label: 'Ahli', value: 5 },
+];
+
+export const indicator: Record<Skill['level'], number> = Object.fromEntries(
+	levels.map((item) => [item.key, item.value]),
+) as Record<Skill['level'], number>;
 
 const SkillLevelIndicator: FC<Props> = ({ level = 'expert', className }) => {
 	const selected = indicator[level];
+
 	return (
 		<div className={cn('flex gap-1 h-2', className)}>
-			{Array.from({
-				length: 5,
-			}).map((_, index) => {
+			{levels.map((item, index) => {
 				const active = index < selected;
 				return (
-					<Tooltip>
+					<Tooltip key={item.key}>
 						<TooltipTrigger asChild>
 							<div
 								className={cn(
@@ -34,7 +37,7 @@ const SkillLevelIndicator: FC<Props> = ({ level = 'expert', className }) => {
 								)}
 							/>
 						</TooltipTrigger>
-						<TooltipContent>{level}</TooltipContent>
+						<TooltipContent>{item.label}</TooltipContent>
 					</Tooltip>
 				);
 			})}
